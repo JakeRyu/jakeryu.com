@@ -34,6 +34,8 @@ const experience = defineCollection({
     title: z.string(),
     organisation: z.string(),
     chapter: z.string(),
+    // One or two lines shown on the card; `description` is the full story behind "Read more".
+    summary: z.string().optional(),
     description: z.string(),
     takeaway: z.object({ label: z.string(), text: z.string() }),
     start: z.number().int(),

@@ -76,3 +76,28 @@ describe("home page experience timeline legend", () => {
     expect(reversedBelowTablet).toBe(true);
   });
 });
+
+describe("home page experience cards", () => {
+  const cards = () => page("/").querySelectorAll("#experience .legend li");
+
+  it("folds each role's full description behind a closed Read more", () => {
+    for (const card of cards()) {
+      const details = card.querySelector("details");
+      expect(details?.querySelector("summary")?.text.trim()).toBe("Read more");
+      expect(details?.getAttribute("open")).toBeUndefined();
+    }
+    expect(cards()[1].querySelector("details .description")?.text).toContain("The second fixture role");
+  });
+
+  it("keeps the summary and the takeaway visible on the card, outside the fold", () => {
+    const card = cards()[1];
+    expect(card.querySelector(".summary")?.text).toContain("A fixture summary shown on the card.");
+    expect(card.querySelector(".takeaway")?.text).toContain("Learned: Fixtures need foundations.");
+    expect(card.querySelector("details .takeaway")).toBeNull();
+    expect(card.querySelector("details .summary")).toBeNull();
+  });
+
+  it("shows no summary line for a role without one", () => {
+    expect(cards()[0].querySelector(".summary")).toBeNull();
+  });
+});

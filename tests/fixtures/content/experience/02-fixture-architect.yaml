@@ -1,6 +1,7 @@
 title: Fixture Architect
 organisation: Fixture Motors UK
 chapter: fixture foundations
+summary: A fixture summary shown on the card.
 description: The second fixture role, twelve years long.
 takeaway:
   label: Learned

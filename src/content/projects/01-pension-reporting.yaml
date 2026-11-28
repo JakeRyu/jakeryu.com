@@ -1,0 +1,11 @@
+title: "Pension Reporting"
+description: "Built Azure Data Factory pipelines that produce pension reports on members, benefits, payroll and valuations, and feed them to a client's system over SFTP, from daily to monthly."
+role: "Lead developer"
+stack:
+  - "Azure Data Factory"
+  - "Azure SQL"
+  - "Blob Storage"
+  - "Key Vault"
+  - "REST API"
+  - "SFTP"
+  - "Terraform"

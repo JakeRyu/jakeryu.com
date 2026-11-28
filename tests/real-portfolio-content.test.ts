@@ -28,9 +28,9 @@ describe("real experience", () => {
     ["Web Developer", "Seoul, South Korea", 2000],
     ["Application Architect", "Hyundai Motor UK", 2006],
     ["Software Developer", "ByBox (Homebased, UK)", 2017],
-    ["Senior Engineer", "Moneybox (London, UK)", 2018],
+    ["Senior Platform Developer", "Moneybox (London, UK)", 2018],
     ["Senior Software Engineer", "Adserve (Homebased, UK)", 2020],
-    ["Lead Developer", "Howden, formerly Barnett Waddingham (London, UK)", 2021],
+    ["Lead Developer", "Barnett Waddingham, now part of Howden (London, UK)", 2021],
   ] as const;
 
   it("has six roles on the timeline", () => {
@@ -65,6 +65,12 @@ describe("real experience", () => {
     expect(current[0].text.trim()).toBe("6");
   });
 
+  it("gives every role a summary on its card", () => {
+    const cards = home.querySelectorAll("#experience .legend li");
+    expect(cards).toHaveLength(6);
+    for (const card of cards) expect(card.querySelector(".summary")?.text.trim().length).toBeGreaterThan(20);
+  });
+
   it("keeps a role's takeaway label and text", () => {
     expect(section("experience")).toContain("What this chapter is teaching me:");
     expect(section("experience")).toContain("the patience and precision needed to modernise legacy systems");
@@ -72,7 +78,7 @@ describe("real experience", () => {
 });
 
 describe("real projects", () => {
-  it.each(["Feature Toggle Platform", "Team Retrospective Board", "Pension self-service", "Adserve Studio", "Moneybox App", "Pledge Service Integration"])(
+  it.each(["Pension Reporting", "Monthly Rule", "Feature Toggle Platform", "Team Retrospective Board", "Pension self-service", "Adserve Studio", "Moneybox App", "Pledge Service Integration"])(
     "lists %s",
     (title) => {
       expect(section("projects")).toContain(title);
@@ -80,7 +86,7 @@ describe("real projects", () => {
   );
 
   it("has one row per project", () => {
-    expect(home.querySelectorAll("#projects tbody tr")).toHaveLength(6);
+    expect(home.querySelectorAll("#projects tbody tr")).toHaveLength(8);
   });
 
   it("keeps a project's stack tags", () => {
@@ -117,8 +123,8 @@ describe("real publications and certifications", () => {
 });
 
 describe("real diagram counts", () => {
-  it("counts six projects", () => {
-    expect(detail("projects")).toContain("6 projects");
+  it("counts eight projects", () => {
+    expect(detail("projects")).toContain("8 projects");
   });
 
   it("counts six roles since 2000", () => {
@@ -150,13 +156,23 @@ describe("real About text", () => {
     expect(home.querySelector('#about a[href="https://www.howdengroup.com"]')?.text.trim()).toBe("Howden");
   });
 
-  it("describes Howden as a global insurance group and mentions its former name", () => {
-    expect(section("about")).toContain("(formerly Barnett Waddingham), a global insurance group");
+  it("names Barnett Waddingham first, now part of Howden, a global insurance group", () => {
+    expect(section("about")).toContain("Lead Developer at Barnett Waddingham, now part of Howden, a global insurance group");
   });
 
-  it("mentions Barnett Waddingham only as the former name", () => {
+  it("mentions Barnett Waddingham only as the firm that is now part of Howden", () => {
     const text = home.text.replace(/\s+/g, " ");
-    expect(text.match(/Barnett Waddingham/g)).toHaveLength(text.match(/formerly Barnett Waddingham/g)?.length ?? -1);
+    expect(text.match(/Barnett Waddingham/g)).toHaveLength(text.match(/Barnett Waddingham, now part of Howden/g)?.length ?? -1);
+  });
+
+  it("says how long Jake has worked and for how long at Hyundai Motor UK", () => {
+    expect(section("about")).toContain("more than 25 years");
+    expect(section("about")).toContain("eleven years helping build the local systems for Hyundai Motor UK");
+  });
+
+  it("puts GitHub Copilot in his daily work, not only in his hobbies", () => {
+    expect(section("about")).toContain("above all GitHub Copilot, are now part of my daily work");
+    expect(section("about")).not.toContain("personal projects with my mix of AI coding assistants");
   });
 });
 

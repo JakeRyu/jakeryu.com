@@ -1,6 +1,7 @@
-title: "Senior Engineer"
+title: "Senior Platform Developer"
 organisation: "Moneybox (London, UK)"
 chapter: "The cloud and scale chapter"
+summary: "Batch interest calculation engines for a regulated UK savings and investment platform on Azure."
 description: "At Moneybox I built the backend of a regulated UK savings and investment platform on Azure, where every line of code touched customer money. I led batch interest calculation engines for 95-Day Notice Accounts and Cash Lifetime ISAs, handling edge cases like early withdrawals and ISA allowance boundaries. Built on Azure Event Hub and Azure SQL with detailed error logging and recoverable failure handling, deployed through TeamCity and Octopus."
 takeaway:
   label: "What I took forward"

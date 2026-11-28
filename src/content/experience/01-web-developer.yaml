@@ -1,6 +1,7 @@
 title: "Web Developer"
 organisation: "Seoul, South Korea"
 chapter: "The apprentice chapter"
+summary: "Broad web, database and Windows server work, including an ERP system for Korea's largest duty-free retailer."
 description: "Started out working broadly across web development, databases, and Windows servers — gaining breadth before depth. The most memorable delivery was an ERP project for Lotte Duty Free Shop, Korea's largest duty-free retailer, built with ASP.NET, IIS, MS SQL Server, and ActiveX."
 takeaway:
   label: "What I took forward"
