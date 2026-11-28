@@ -170,15 +170,23 @@ describe("real About text", () => {
   });
 
   it("puts GitHub Copilot in his daily work, not only in his hobbies", () => {
-    expect(section("about")).toContain("above all GitHub Copilot, are now part of my daily work");
+    expect(section("about")).toContain("GitHub Copilot is part of my daily routine");
     expect(section("about")).not.toContain("personal projects with my mix of AI coding assistants");
+  });
+
+  it("tells the AI story: architecture rules written for assistants, and what he built with them", () => {
+    const about = section("about");
+    expect(about).toContain("I write the architecture rules down in the files my assistants read, such as CLAUDE.md");
+    expect(about).toContain("built a team retrospective board alone in a week with Claude Code");
+    expect(about).toContain("Monthly Rule, a website with apps on the App Store and Google Play");
+    expect(about).toContain("six-month study plan on RAG, context engineering");
   });
 });
 
 describe("real About statement", () => {
   it("opens the section with a one-line claim above the text", () => {
     const statement = home.querySelector("#about .statement");
-    expect(statement?.text).toBe("I build the systems behind regulated money, and the standards other teams build on.");
+    expect(statement?.text).toBe("I design the architecture, and use AI to build to it.");
     const html = home.querySelector("#about")?.innerHTML ?? "";
     expect(html.indexOf('class="statement')).toBeLessThan(html.indexOf("data-profile"));
   });
