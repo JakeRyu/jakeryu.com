@@ -1,6 +1,6 @@
 title: "Team Retrospective Board"
 description: "A custom retro board I built solo when our Trello hit licence limits. AI-assisted development with Claude Code, applied responsibly."
-role: "Solo developer"
+role: "Lead developer"
 stack:
   - "Next.js"
   - "Cosmos DB"

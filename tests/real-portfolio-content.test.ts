@@ -28,7 +28,7 @@ describe("real experience", () => {
     ["Web Developer", "Seoul, South Korea", 2000],
     ["Application Architect", "Hyundai Motor UK", 2006],
     ["Software Developer", "ByBox (Homebased, UK)", 2017],
-    ["Senior Engineer", "Moneybox (London, UK)", 2018],
+    ["Senior Platform Developer", "Moneybox (London, UK)", 2018],
     ["Senior Software Engineer", "Adserve (Homebased, UK)", 2020],
     ["Lead Developer", "Howden, formerly Barnett Waddingham (London, UK)", 2021],
   ] as const;
@@ -72,7 +72,7 @@ describe("real experience", () => {
 });
 
 describe("real projects", () => {
-  it.each(["Feature Toggle Platform", "Team Retrospective Board", "Pension self-service", "Adserve Studio", "Moneybox App", "Pledge Service Integration"])(
+  it.each(["Pension Reporting", "Monthly Rule", "Feature Toggle Platform", "Team Retrospective Board", "Pension self-service", "Adserve Studio", "Moneybox App", "Pledge Service Integration"])(
     "lists %s",
     (title) => {
       expect(section("projects")).toContain(title);
@@ -80,7 +80,7 @@ describe("real projects", () => {
   );
 
   it("has one row per project", () => {
-    expect(home.querySelectorAll("#projects tbody tr")).toHaveLength(6);
+    expect(home.querySelectorAll("#projects tbody tr")).toHaveLength(8);
   });
 
   it("keeps a project's stack tags", () => {
@@ -117,8 +117,8 @@ describe("real publications and certifications", () => {
 });
 
 describe("real diagram counts", () => {
-  it("counts six projects", () => {
-    expect(detail("projects")).toContain("6 projects");
+  it("counts eight projects", () => {
+    expect(detail("projects")).toContain("8 projects");
   });
 
   it("counts six roles since 2000", () => {

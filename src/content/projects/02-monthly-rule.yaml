@@ -1,0 +1,10 @@
+title: "Monthly Rule"
+description: "A website and iOS/Android app that run six tactical asset allocation strategies from Wouter Keller's papers on live market data."
+role: "Solo developer"
+stack:
+  - "ASP.NET Core"
+  - "React Native"
+  - "React"
+  - "TypeScript"
+  - "Azure Container Apps"
+image: "./monthly-rule.png"
