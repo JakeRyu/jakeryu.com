@@ -46,8 +46,9 @@ const experience = defineCollection({
 // The About text: one Markdown entry, rendered in the home page's About section.
 const about = defineCollection({
   loader: glob({ pattern: "*.md", base: `${contentDir}/about` }),
-  // `profile` fills the «person» card beside the text; the Markdown body is the text itself.
-  schema: z.object({ profile: z.array(z.object({ key: z.string(), value: z.string() })).default([]) }),
+  // `statement` is the one-line claim above the text; `profile` fills the «person» card beside
+  // it; the Markdown body is the text itself.
+  schema: z.object({ statement: z.string().optional(), profile: z.array(z.object({ key: z.string(), value: z.string() })).default([]) }),
 });
 
 const projects = defineCollection({

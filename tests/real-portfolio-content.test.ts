@@ -176,6 +176,15 @@ describe("real About text", () => {
   });
 });
 
+describe("real About statement", () => {
+  it("opens the section with a one-line claim above the text", () => {
+    const statement = home.querySelector("#about .statement");
+    expect(statement?.text).toBe("I build the systems behind regulated money, and the standards other teams build on.");
+    const html = home.querySelector("#about")?.innerHTML ?? "";
+    expect(html.indexOf('class="statement')).toBeLessThan(html.indexOf("data-profile"));
+  });
+});
+
 describe("real About profile card", () => {
   const entries = () =>
     Object.fromEntries(

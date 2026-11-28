@@ -1,4 +1,5 @@
 ---
+statement: I build the systems behind regulated money, and the standards other teams build on.
 profile:
   - key: from
     value: South Korea
