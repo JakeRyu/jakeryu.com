@@ -1,23 +1,135 @@
 ---
 import { getCollection, render } from "astro:content";
+import { site } from "../../site";
 import HomeSection from "./HomeSection.astro";
 
-// One Markdown entry holds the About text.
+// One Markdown entry holds the About text; its front matter holds the profile card.
 const [entry] = await getCollection("about");
 const { Content } = entry ? await render(entry) : { Content: undefined };
+const profile = entry?.data.profile ?? [];
+const statement = entry?.data.statement;
+const offline = entry?.data.offline ?? [];
 ---
 
 {
   Content && (
     <HomeSection id="about" title="About" label="the person">
-      <div class="prose">
-        <Content />
+      {statement && <p class="statement">{statement}</p>}
+      <div class="layout">
+        {profile.length > 0 && (
+          <aside data-profile>
+            <span class="stereo">«person»</span>
+            <span class="name">{site.name}</span>
+            <dl>
+              {profile.map(({ key, value }) => (
+                <div>
+                  <dt>{key}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        )}
+        <div class="text">
+          <div class="prose">
+            <Content />
+          </div>
+          {offline.length > 0 && (
+            <div data-offline>
+              <span class="stereo">«off duty»</span>
+              <ul>
+                {offline.map((interest) => (
+                  <li>{interest}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
     </HomeSection>
   )
 }
 
 <style>
+  .statement {
+    max-width: 860px;
+    margin: 0 0 36px;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+  /* The card echoes the «person» node of the diagram above: inverted colours, a mono stereotype. */
+  aside {
+    position: sticky;
+    top: 24px;
+    padding: 24px;
+    border-radius: 20px;
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .stereo {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: light-dark(var(--accent), #b43e0b);
+  }
+  .name {
+    display: block;
+    margin-bottom: 18px;
+    font-size: 22px;
+    font-weight: 600;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  dt {
+    opacity: 0.65;
+  }
+  dd {
+    margin: 2px 0 0;
+    font-size: 13px;
+  }
+  .text {
+    min-width: 0;
+  }
+  [data-offline] {
+    max-width: 720px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border);
+  }
+  [data-offline] .stereo {
+    color: var(--muted);
+  }
+  ul {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  li {
+    padding: 3px 10px;
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    background: var(--ground);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-strong);
+  }
   .prose {
     max-width: 720px;
     font-size: 17px;
@@ -35,5 +147,18 @@ const { Content } = entry ? await render(entry) : { Content: undefined };
   }
   .prose :global(strong) {
     color: var(--ink);
+  }
+  @media (max-width: 899px) {
+    .statement {
+      margin-bottom: 24px;
+      font-size: 24px;
+    }
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    aside {
+      position: static;
+    }
   }
 </style>

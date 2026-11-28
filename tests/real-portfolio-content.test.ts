@@ -144,12 +144,11 @@ describe("real About text", () => {
   });
 
   it("opens with the portfolio's first-person introduction", () => {
-    expect(section("about")).toContain("My name is Jake Ryu. I was born and raised in South Korea");
+    expect(section("about")).toContain("I’m Jake Ryu, and I’ve been building software for more than 25 years. I started in South Korea");
   });
 
   it("carries the facts merged in from the blog's About", () => {
-    expect(section("about")).toContain("After gaining six years of experience in Korea");
-    expect(section("about")).toContain("English Premier League (EPL)");
+    expect(section("about")).toContain("spent six years there, then moved to the UK");
   });
 
   it("links Howden as the current employer", () => {
@@ -170,9 +169,50 @@ describe("real About text", () => {
     expect(section("about")).toContain("eleven years helping build the local systems for Hyundai Motor UK");
   });
 
-  it("puts GitHub Copilot in his daily work, not only in his hobbies", () => {
-    expect(section("about")).toContain("above all GitHub Copilot, are now part of my daily work");
-    expect(section("about")).not.toContain("personal projects with my mix of AI coding assistants");
+  it("tells the AI story: architecture rules written for assistants, test-first work, and the study plan", () => {
+    const about = section("about");
+    expect(about).toContain("I write the architecture rules in the files my assistants read, such as CLAUDE.md");
+    expect(about).toContain("I develop test-first, so the assistant’s job is simple: make the failing test pass, in the right place");
+    expect(about).toContain("six-month study plan on RAG, context engineering");
+  });
+});
+
+describe("real About statement", () => {
+  it("opens the section with a one-line claim above the text", () => {
+    const statement = home.querySelector("#about .statement");
+    expect(statement?.text).toBe("I design the architecture, and use AI to build to it.");
+    const html = home.querySelector("#about")?.innerHTML ?? "";
+    expect(html.indexOf('class="statement')).toBeLessThan(html.indexOf("data-profile"));
+  });
+});
+
+describe("real About off-duty strip", () => {
+  it("lists the non-coding interests as tags under the text, not as a paragraph", () => {
+    const tags = home.querySelectorAll("#about [data-offline] li").map((li) => li.text.trim());
+    expect(tags).toEqual([
+      "Audiobooks on long walks",
+      "Weekend projects",
+      "Travelling with family",
+      "Cameras",
+      "Studying investing",
+    ]);
+    expect(home.querySelector("#about .prose")?.text).not.toContain("When I'm not coding");
+  });
+});
+
+describe("real About profile card", () => {
+  const entries = () =>
+    Object.fromEntries(
+      home.querySelectorAll("#about [data-profile] dl > div").map((row) => [row.querySelector("dt")?.text.trim(), row.querySelector("dd")?.text.trim()]),
+    );
+
+  it("shows the person's facts as a «person» card beside the text", () => {
+    expect(home.querySelector("#about [data-profile]")?.text).toContain("«person»");
+    expect(entries()).toMatchObject({ from: "South Korea", based_in: "UK", building_since: "2000", current: "Lead Developer" });
+  });
+
+  it("names the employer the same way as the experience section", () => {
+    expect(entries().employer).toBe("Barnett Waddingham, now part of Howden");
   });
 });
 
