@@ -58,14 +58,20 @@ const rowCount = Math.max(1, ...ticks.map((tick) => tick.row + 1));
         <ol class="legend">
           {roles.map((role) => (
             <li>
-              <span class="number">{role.number} ·</span> <strong>{role.title}</strong>, {role.organisation}
+              <span class="head">
+                <span class="number">{role.number} ·</span> <strong>{role.title}</strong>, {role.organisation}
+              </span>
               <span class="chapter">
                 {role.start} — {role.chapter}
               </span>
-              <span class="description">{role.description}</span>
+              {role.summary && <span class="summary">{role.summary}</span>}
               <span class="takeaway">
-                {role.takeaway.label}: {role.takeaway.text}
+                <span class="label">{role.takeaway.label}:</span> {role.takeaway.text}
               </span>
+              <details>
+                <summary>Read more</summary>
+                <span class="description">{role.description}</span>
+              </details>
             </li>
           ))}
         </ol>
@@ -138,26 +144,67 @@ const rowCount = Math.max(1, ...ticks.map((tick) => tick.row + 1));
     list-style: none;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 14px 32px;
+    align-items: start;
+    gap: 16px;
     font-size: 15px;
+  }
+  /* Each role is a card: the title and a short summary to scan, the takeaway always
+     visible, the full story folded away so six roles do not read as one block of text. */
+  .legend li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 20px;
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    background: var(--ground);
   }
   .number {
     font-family: var(--font-mono);
     color: var(--muted);
   }
-  .chapter,
-  .description,
-  .takeaway {
-    display: block;
-    color: var(--muted);
+  .head {
+    font-size: 16px;
+    line-height: 1.4;
   }
   .chapter {
     font-family: var(--font-mono);
     font-size: 12px;
+    color: var(--muted);
   }
-  .description,
+  .summary {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
   .takeaway {
+    padding-left: 12px;
+    border-left: 2px solid var(--accent);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted-strong);
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  summary {
+    padding: 6px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-strong);
+    cursor: pointer;
+  }
+  summary:hover {
+    text-decoration: underline;
+  }
+  .description {
+    display: block;
+    margin-top: 4px;
     font-size: 14px;
+    line-height: 1.65;
+    color: var(--muted);
   }
 
   /* Below tablet width the legend is a single list, newest first. */

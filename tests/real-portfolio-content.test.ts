@@ -65,6 +65,12 @@ describe("real experience", () => {
     expect(current[0].text.trim()).toBe("6");
   });
 
+  it("gives every role a summary on its card", () => {
+    const cards = home.querySelectorAll("#experience .legend li");
+    expect(cards).toHaveLength(6);
+    for (const card of cards) expect(card.querySelector(".summary")?.text.trim().length).toBeGreaterThan(20);
+  });
+
   it("keeps a role's takeaway label and text", () => {
     expect(section("experience")).toContain("What this chapter is teaching me:");
     expect(section("experience")).toContain("the patience and precision needed to modernise legacy systems");
