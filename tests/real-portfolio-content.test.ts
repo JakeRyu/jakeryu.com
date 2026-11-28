@@ -149,7 +149,6 @@ describe("real About text", () => {
 
   it("carries the facts merged in from the blog's About", () => {
     expect(section("about")).toContain("After gaining six years of experience in Korea");
-    expect(section("about")).toContain("English Premier League (EPL)");
   });
 
   it("links Howden as the current employer", () => {
@@ -193,7 +192,7 @@ describe("real About off-duty strip", () => {
       "Weekend projects",
       "Travelling with family",
       "Cameras",
-      "English Premier League (EPL)",
+      "Studying investing",
     ]);
     expect(home.querySelector("#about .prose")?.text).not.toContain("When I'm not coding");
   });

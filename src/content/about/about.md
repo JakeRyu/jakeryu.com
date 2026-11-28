@@ -5,7 +5,7 @@ offline:
   - Weekend projects
   - Travelling with family
   - Cameras
-  - English Premier League (EPL)
+  - Studying investing
 profile:
   - key: from
     value: South Korea
