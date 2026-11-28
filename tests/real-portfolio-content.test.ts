@@ -144,11 +144,11 @@ describe("real About text", () => {
   });
 
   it("opens with the portfolio's first-person introduction", () => {
-    expect(section("about")).toContain("My name is Jake Ryu. I was born and raised in South Korea");
+    expect(section("about")).toContain("I’m Jake Ryu, and I’ve been building software for more than 25 years. I started in South Korea");
   });
 
   it("carries the facts merged in from the blog's About", () => {
-    expect(section("about")).toContain("After gaining six years of experience in Korea");
+    expect(section("about")).toContain("spent six years there, then moved to the UK");
   });
 
   it("links Howden as the current employer", () => {
@@ -170,14 +170,14 @@ describe("real About text", () => {
   });
 
   it("puts GitHub Copilot in his daily work, not only in his hobbies", () => {
-    expect(section("about")).toContain("GitHub Copilot is part of my daily routine");
+    expect(section("about")).toContain("At work that means GitHub Copilot");
     expect(section("about")).not.toContain("personal projects with my mix of AI coding assistants");
   });
 
   it("tells the AI story: architecture rules written for assistants, and what he built with them", () => {
     const about = section("about");
-    expect(about).toContain("I write the architecture rules down in the files my assistants read, such as CLAUDE.md");
-    expect(about).toContain("built a team retrospective board alone in a week with Claude Code");
+    expect(about).toContain("I write the architecture rules in the files my assistants read, such as CLAUDE.md");
+    expect(about).toContain("I built a team retro board in a week with Claude Code");
     expect(about).toContain("Monthly Rule, a website with apps on the App Store and Google Play");
     expect(about).toContain("six-month study plan on RAG, context engineering");
   });
