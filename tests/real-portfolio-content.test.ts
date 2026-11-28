@@ -30,7 +30,7 @@ describe("real experience", () => {
     ["Software Developer", "ByBox (Homebased, UK)", 2017],
     ["Senior Platform Developer", "Moneybox (London, UK)", 2018],
     ["Senior Software Engineer", "Adserve (Homebased, UK)", 2020],
-    ["Lead Developer", "Howden, formerly Barnett Waddingham (London, UK)", 2021],
+    ["Lead Developer", "Barnett Waddingham, now part of Howden (London, UK)", 2021],
   ] as const;
 
   it("has six roles on the timeline", () => {
@@ -156,13 +156,13 @@ describe("real About text", () => {
     expect(home.querySelector('#about a[href="https://www.howdengroup.com"]')?.text.trim()).toBe("Howden");
   });
 
-  it("describes Howden as a global insurance group that acquired Barnett Waddingham", () => {
-    expect(section("about")).toContain("a global insurance group that acquired Barnett Waddingham");
+  it("names Barnett Waddingham first, now part of Howden, a global insurance group", () => {
+    expect(section("about")).toContain("Lead Developer at Barnett Waddingham, now part of Howden, a global insurance group");
   });
 
-  it("mentions Barnett Waddingham only as the firm Howden acquired or its former name", () => {
+  it("mentions Barnett Waddingham only as the firm that is now part of Howden", () => {
     const text = home.text.replace(/\s+/g, " ");
-    expect(text.match(/Barnett Waddingham/g)).toHaveLength(text.match(/(?:formerly|acquired) Barnett Waddingham/g)?.length ?? -1);
+    expect(text.match(/Barnett Waddingham/g)).toHaveLength(text.match(/Barnett Waddingham, now part of Howden/g)?.length ?? -1);
   });
 
   it("says how long Jake has worked and for how long at Hyundai Motor UK", () => {
