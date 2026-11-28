@@ -1,5 +1,11 @@
 ---
 statement: I build the systems behind regulated money, and the standards other teams build on.
+offline:
+  - Audiobooks on long walks
+  - Weekend projects
+  - Travelling with family
+  - Cameras
+  - English Premier League (EPL)
 profile:
   - key: from
     value: South Korea
@@ -23,5 +29,3 @@ I have a keen interest in web and solution architecture. When designing backends
 I believe that developers have a responsibility to implement requirements accurately and efficiently. I value clean code, rigorous testing, and pragmatic modernisation — replacing slower manual processes with faster, more reliable software, and shipping it in a way the business can actually trust.
 
 The world of software presented through the browser also fascinates me, and it keeps evolving rapidly. The choice of Next.js to overcome some of React’s limitations is one example. I strive to stay current with the latest technology trends and best practices: AI coding assistants, above all GitHub Copilot, are now part of my daily work, with tests as the safety net.
-
-When I'm not coding, I enjoy long walks with audiobooks — usually on investment, self-development, or fiction — and spend weekends working on personal projects. I also love travelling with my family and capturing those moments through my cameras. I enjoy watching English Premier League (EPL) matches.

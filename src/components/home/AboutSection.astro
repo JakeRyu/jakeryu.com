@@ -8,6 +8,7 @@ const [entry] = await getCollection("about");
 const { Content } = entry ? await render(entry) : { Content: undefined };
 const profile = entry?.data.profile ?? [];
 const statement = entry?.data.statement;
+const offline = entry?.data.offline ?? [];
 ---
 
 {
@@ -29,8 +30,20 @@ const statement = entry?.data.statement;
             </dl>
           </aside>
         )}
-        <div class="prose">
-          <Content />
+        <div class="text">
+          <div class="prose">
+            <Content />
+          </div>
+          {offline.length > 0 && (
+            <div data-offline>
+              <span class="stereo">«off duty»</span>
+              <ul>
+                {offline.map((interest) => (
+                  <li>{interest}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </HomeSection>
@@ -87,6 +100,35 @@ const statement = entry?.data.statement;
   dd {
     margin: 2px 0 0;
     font-size: 13px;
+  }
+  .text {
+    min-width: 0;
+  }
+  [data-offline] {
+    max-width: 720px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border);
+  }
+  [data-offline] .stereo {
+    color: var(--muted);
+  }
+  ul {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  li {
+    padding: 3px 10px;
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    background: var(--ground);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-strong);
   }
   .prose {
     max-width: 720px;

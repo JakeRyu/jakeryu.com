@@ -185,6 +185,20 @@ describe("real About statement", () => {
   });
 });
 
+describe("real About off-duty strip", () => {
+  it("lists the non-coding interests as tags under the text, not as a paragraph", () => {
+    const tags = home.querySelectorAll("#about [data-offline] li").map((li) => li.text.trim());
+    expect(tags).toEqual([
+      "Audiobooks on long walks",
+      "Weekend projects",
+      "Travelling with family",
+      "Cameras",
+      "English Premier League (EPL)",
+    ]);
+    expect(home.querySelector("#about .prose")?.text).not.toContain("When I'm not coding");
+  });
+});
+
 describe("real About profile card", () => {
   const entries = () =>
     Object.fromEntries(
