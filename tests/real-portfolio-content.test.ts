@@ -176,6 +176,22 @@ describe("real About text", () => {
   });
 });
 
+describe("real About profile card", () => {
+  const entries = () =>
+    Object.fromEntries(
+      home.querySelectorAll("#about [data-profile] dl > div").map((row) => [row.querySelector("dt")?.text.trim(), row.querySelector("dd")?.text.trim()]),
+    );
+
+  it("shows the person's facts as a «person» card beside the text", () => {
+    expect(home.querySelector("#about [data-profile]")?.text).toContain("«person»");
+    expect(entries()).toMatchObject({ from: "South Korea", based_in: "UK", building_since: "2000", current: "Lead Developer" });
+  });
+
+  it("names the employer the same way as the experience section", () => {
+    expect(entries().employer).toBe("Barnett Waddingham, now part of Howden");
+  });
+});
+
 describe("not migrated without consent", () => {
   it("ships neither the CV nor personal photos", () => {
     const files = readdirSync(outDir, { recursive: true, encoding: "utf8" });
