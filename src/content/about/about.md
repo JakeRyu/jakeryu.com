@@ -28,6 +28,6 @@ Architecture isn't decoration. It keeps a system from tangling, keeps maintenanc
 
 AI assistants now write code at alarming speed, which is exactly why someone must check that it fits the design. I write the architecture rules in the files my assistants read, such as CLAUDE.md, and review what comes back against them. The rules are explicit, so I rarely have to untangle anything. Speed and a sound design, from the same keyboard.
 
-I work this way every day. At work that means GitHub Copilot, and I've been asked to write my team's guide to using AI well. On my own, I built a team retro board in a week with Claude Code, heavily tested, then deployed and run on Azure. Then came Monthly Rule, a website with apps on the App Store and Google Play. I had never built a mobile app; React Native let my React experience do the heavy lifting.
+I work this way every day. I know the architecture and the stack, and I develop test-first, so the assistant's job is simple: make the failing test pass, in the right place. The tests say what the code must do. The architecture says where it lives.
 
 Next is a six-month study plan on RAG, context engineering and more, with goals waiting at the end. The aim is to keep leading important work, with architecture and AI pulling in the same direction.

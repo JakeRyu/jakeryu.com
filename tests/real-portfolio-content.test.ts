@@ -169,16 +169,10 @@ describe("real About text", () => {
     expect(section("about")).toContain("eleven years helping build the local systems for Hyundai Motor UK");
   });
 
-  it("puts GitHub Copilot in his daily work, not only in his hobbies", () => {
-    expect(section("about")).toContain("At work that means GitHub Copilot");
-    expect(section("about")).not.toContain("personal projects with my mix of AI coding assistants");
-  });
-
-  it("tells the AI story: architecture rules written for assistants, and what he built with them", () => {
+  it("tells the AI story: architecture rules written for assistants, test-first work, and the study plan", () => {
     const about = section("about");
     expect(about).toContain("I write the architecture rules in the files my assistants read, such as CLAUDE.md");
-    expect(about).toContain("I built a team retro board in a week with Claude Code");
-    expect(about).toContain("Monthly Rule, a website with apps on the App Store and Google Play");
+    expect(about).toContain("I develop test-first, so the assistant’s job is simple: make the failing test pass, in the right place");
     expect(about).toContain("six-month study plan on RAG, context engineering");
   });
 });
