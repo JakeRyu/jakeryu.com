@@ -156,13 +156,23 @@ describe("real About text", () => {
     expect(home.querySelector('#about a[href="https://www.howdengroup.com"]')?.text.trim()).toBe("Howden");
   });
 
-  it("describes Howden as a global insurance group and mentions its former name", () => {
-    expect(section("about")).toContain("(formerly Barnett Waddingham), a global insurance group");
+  it("describes Howden as a global insurance group that acquired Barnett Waddingham", () => {
+    expect(section("about")).toContain("a global insurance group that acquired Barnett Waddingham");
   });
 
-  it("mentions Barnett Waddingham only as the former name", () => {
+  it("mentions Barnett Waddingham only as the firm Howden acquired or its former name", () => {
     const text = home.text.replace(/\s+/g, " ");
-    expect(text.match(/Barnett Waddingham/g)).toHaveLength(text.match(/formerly Barnett Waddingham/g)?.length ?? -1);
+    expect(text.match(/Barnett Waddingham/g)).toHaveLength(text.match(/(?:formerly|acquired) Barnett Waddingham/g)?.length ?? -1);
+  });
+
+  it("says how long Jake has worked and for how long at Hyundai Motor UK", () => {
+    expect(section("about")).toContain("more than 25 years");
+    expect(section("about")).toContain("eleven years helping build the local systems for Hyundai Motor UK");
+  });
+
+  it("puts GitHub Copilot in his daily work, not only in his hobbies", () => {
+    expect(section("about")).toContain("above all GitHub Copilot, are now part of my daily work");
+    expect(section("about")).not.toContain("personal projects with my mix of AI coding assistants");
   });
 });
 
