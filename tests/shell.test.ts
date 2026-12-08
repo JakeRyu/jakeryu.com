@@ -18,6 +18,19 @@ describe.each(pages)("site shell on the %s page", (_name, path) => {
   ])("has a footer link to %s", (_label, href) => {
     expect(page(path).querySelector(`footer a[href="${href}"]`)).not.toBeNull();
   });
+
+  it.each([
+    ["GitHub", "https://github.com/JakeRyu"],
+    ["LinkedIn", "https://www.linkedin.com/in/jakeryu/"],
+  ])("opens the footer %s link in a new tab", (_label, href) => {
+    const link = page(path).querySelector(`footer a[href="${href}"]`);
+    expect(link?.getAttribute("target")).toBe("_blank");
+    expect(link?.getAttribute("rel")).toBe("noopener");
+  });
+
+  it("opens the footer email link in the same tab", () => {
+    expect(page(path).querySelector('footer a[href^="mailto:"]')?.hasAttribute("target")).toBe(false);
+  });
 });
 
 describe("404 page", () => {
