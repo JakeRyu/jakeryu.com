@@ -6,7 +6,7 @@ export const site = {
   analyticsToken: "832a782c08144b36928bc0a20ffd58eb",
   social: {
     github: "https://github.com/JakeRyu",
-    x: "https://x.com/jakeryu",
-    email: "mailto:jake@jakeryu.com",
+    linkedin: "https://www.linkedin.com/in/jakeryu/",
+    email: "mailto:jake@ecomcraft.co.uk",
   },
 } as const;

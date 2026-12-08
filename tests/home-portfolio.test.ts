@@ -55,9 +55,22 @@ describe("home page links", () => {
 
   it.each([
     ["GitHub", "https://github.com/JakeRyu"],
-    ["X", "https://x.com/jakeryu"],
-    ["email", "mailto:jake@jakeryu.com"],
+    ["LinkedIn", "https://www.linkedin.com/in/jakeryu/"],
+    ["email", "mailto:jake@ecomcraft.co.uk"],
   ])("links to %s from the main content", (_label, href) => {
     expect(page("/").querySelector(`main a[href="${href}"]`)).not.toBeNull();
+  });
+
+  it.each([
+    ["GitHub", "https://github.com/JakeRyu"],
+    ["LinkedIn", "https://www.linkedin.com/in/jakeryu/"],
+  ])("opens the %s link in a new tab", (_label, href) => {
+    const link = page("/").querySelector(`main a[href="${href}"]`);
+    expect(link?.getAttribute("target")).toBe("_blank");
+    expect(link?.getAttribute("rel")).toBe("noopener");
+  });
+
+  it("opens the email link in the same tab", () => {
+    expect(page("/").querySelector('main a[href^="mailto:"]')?.hasAttribute("target")).toBe(false);
   });
 });

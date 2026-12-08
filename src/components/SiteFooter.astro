@@ -2,8 +2,8 @@
 import { site } from "../site";
 
 const links = [
-  { label: "GitHub", href: site.social.github },
-  { label: "X", href: site.social.x },
+  { label: "GitHub", href: site.social.github, newTab: true },
+  { label: "LinkedIn", href: site.social.linkedin, newTab: true },
   { label: "Email", href: site.social.email },
 ];
 ---
@@ -12,7 +12,9 @@ const links = [
   <div class="inner">
     <span>© {new Date().getFullYear()} {site.name}</span>
     <span class="links">
-      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      {links.map((link) => (
+        <a href={link.href} target={link.newTab ? "_blank" : undefined} rel={link.newTab ? "noopener" : undefined}>{link.label}</a>
+      ))}
     </span>
   </div>
 </footer>
