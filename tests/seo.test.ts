@@ -24,6 +24,20 @@ function sitemapLocs(): string[] {
   return files.flatMap((file) => locs(readFileSync(join(dir, file.replace(origin, "")), "utf8")));
 }
 
+describe("robots.txt", () => {
+  const robots = () => readFileSync(join(inject("outDir"), "robots.txt"), "utf8");
+
+  it("allows every crawler", () => {
+    expect(robots()).toMatch(/^User-agent: \*\nAllow: \/$/m);
+    expect(robots()).not.toMatch(/^Disallow:/m);
+  });
+
+  it("points at the sitemap index on the canonical origin", () => {
+    expect(robots()).toMatch(new RegExp(`^Sitemap: ${origin}/sitemap-index\\.xml$`, "m"));
+    expect(existsSync(join(inject("outDir"), "sitemap-index.xml"))).toBe(true);
+  });
+});
+
 describe("sitemap", () => {
   it("lists exactly the built pages on the canonical origin", () => {
     const expected = builtPaths().map((path) => `${origin}${path}`);
