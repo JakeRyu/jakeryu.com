@@ -1,6 +1,11 @@
 {
   "name": "jakeryu-com",
   "compatibility_date": "2026-11-27",
+  // The site is served only at jakeryu.com. Turning workers.dev off in the dashboard alone
+  // does not last: the next deploy turns it back on unless this says false.
+  "workers_dev": false,
+  // Branch previews and version URLs live on workers.dev too, but are a separate setting; keep them.
+  "preview_urls": true,
   // Purely static: Workers Static Assets serves the build output, no Worker script.
   "assets": {
     "directory": "./dist",
