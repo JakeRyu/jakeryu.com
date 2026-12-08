@@ -16,7 +16,7 @@ import PublicationsSection from "../components/home/PublicationsSection.astro";
     <div class="intro">
       <p class="eyebrow">C4 · SYSTEM CONTEXT — JAKERYU.COM</p>
       <h1>{site.name}</h1>
-      <p class="slogan">{site.slogan}</p>
+      <p class="welcome">{site.welcome}</p>
       <HeroLinks />
     </div>
     <SystemDiagram />
@@ -59,11 +59,12 @@ import PublicationsSection from "../components/home/PublicationsSection.astro";
     line-height: 1.04;
     letter-spacing: -0.035em;
   }
-  .slogan {
+  .welcome {
     margin: 24px 0 0;
     font-size: 22px;
     line-height: 1.4;
     color: var(--muted-strong);
+    text-wrap: balance;
   }
   @media (max-width: 767px) {
     .hero {
@@ -78,7 +79,7 @@ import PublicationsSection from "../components/home/PublicationsSection.astro";
       font-size: 40px;
       line-height: 1.06;
     }
-    .slogan {
+    .welcome {
       margin-top: 18px;
       font-size: 18px;
     }
