@@ -55,7 +55,7 @@ describe("home page links", () => {
 
   it.each([
     ["GitHub", "https://github.com/JakeRyu"],
-    ["X", "https://x.com/jakeryu"],
+    ["LinkedIn", "https://www.linkedin.com/in/jakeryu/"],
     ["email", "mailto:jake@jakeryu.com"],
   ])("links to %s from the main content", (_label, href) => {
     expect(page("/").querySelector(`main a[href="${href}"]`)).not.toBeNull();
