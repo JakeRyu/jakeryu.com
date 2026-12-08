@@ -11,7 +11,6 @@ const certifications = await getCollection("certifications");
 
 const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
 const languages = [...new Set(posts.flatMap((entry) => entry.languages))].sort().join(" / ");
-const currentRole = roles.find((role) => role.data.end === undefined)?.data.title;
 
 // `pos` is the node's corner of the diagram. A node whose section is not built
 // (no content) is left out, so no link is ever dead.
@@ -31,7 +30,7 @@ const label = `System context: ${site.name} ${nodes.map((node) => `${node.verb} 
     <li class="person">
       <span class="stereo">«person»</span>
       <span class="name">{site.name}</span>
-      {currentRole && <span class="role">{currentRole}</span>}
+      <span class="role">{site.role}</span>
     </li>
     {nodes.map((node) => (
       <li class={`node ${node.pos}`}>

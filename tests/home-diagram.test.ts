@@ -19,6 +19,15 @@ describe("home page system-context diagram counts", () => {
   });
 });
 
+// The person node says who Jake is, not his current job title (that stays in the experience timeline).
+describe("home page system-context diagram person node", () => {
+  it("shows the site's role, not the current experience title", () => {
+    const role = diagram()?.querySelector(".person .role")?.text.trim();
+    expect(role).toBe("Software Architect");
+    expect(page("/").querySelector("#experience")?.text).toContain("Fixture Lead");
+  });
+});
+
 describe("home page system-context diagram counts of portfolio data", () => {
   it("counts projects as the rows of the projects section", () => {
     const rows = page("/").querySelectorAll("#projects tbody tr").length;
