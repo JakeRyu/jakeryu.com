@@ -1,5 +1,7 @@
 export const site = {
   name: "Jake Ryu",
+  // Who Jake is, shown on the home diagram's person node. Job titles stay in the experience timeline.
+  role: "Software Architect",
   slogan: "Design with Depth, Build with Intent",
   // Shown under the name on the home page. Search results and share images keep the slogan.
   welcome: "Hi, I'm Jake, a hands-on software architect. Welcome, and have a look around.",
