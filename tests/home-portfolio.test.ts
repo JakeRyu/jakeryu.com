@@ -13,11 +13,12 @@ describe("home page projects", () => {
 });
 
 describe("home page projects layout", () => {
-  it("is a table that the built CSS turns into cards below tablet width", () => {
+  // The table needs 720px, which a 768px-wide screen does not have, so it becomes cards up to 1023px.
+  it("is a table that the built CSS turns into cards below desktop width", () => {
     expect(page("/").querySelector("#projects table")).not.toBeNull();
-    // Hiding the header row below 767px is what marks the card layout.
+    // Hiding the header row below 1023px is what marks the card layout.
     const cardsRule = filesWithExtension(".css").some((css) =>
-      /@media\s*\((?:max-width:\s*767px|width\s*<=\s*767px)\)\s*\{[^@]*thead[^{}]*\{display:\s*none/.test(css),
+      /@media\s*\((?:max-width:\s*1023px|width\s*<=\s*1023px)\)\s*\{[^@]*thead[^{}]*\{display:\s*none/.test(css),
     );
     expect(cardsRule).toBe(true);
   });
