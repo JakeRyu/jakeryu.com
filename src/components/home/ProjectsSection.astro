@@ -86,8 +86,9 @@ const projects = (await getCollection("projects")).sort((a, b) => a.id.localeCom
     color: var(--muted-strong);
   }
 
-  /* Below tablet width each row becomes a card: title, description, "role · stack". */
-  @media (max-width: 767px) {
+  /* Below desktop width each row becomes a card: title, description, "role · stack".
+     The table needs 720px, more than a 768px-wide screen leaves it. */
+  @media (max-width: 1023px) {
     .frame {
       overflow: visible;
       background: none;

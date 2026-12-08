@@ -15,6 +15,11 @@ describe("post language link", () => {
     expect(languageLink("http-verbs-ko")?.getAttribute("href")).toBe("/blog/http-verbs/");
   });
 
+  // A non-breaking space keeps the arrow on the same line as the title's last word.
+  it("never leaves the arrow alone on a line", () => {
+    expect(languageLink("http-verbs")?.text.trim()).toMatch(/\S\u00a0→$/);
+  });
+
   it("declares the Korean translation as an alternate on the English post, on the canonical origin", () => {
     const [link, ...rest] = alternates("http-verbs");
     expect(rest).toHaveLength(0);

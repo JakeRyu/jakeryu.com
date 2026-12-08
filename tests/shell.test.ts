@@ -110,6 +110,13 @@ describe("typography and motion", () => {
   it("disables animation and transitions under prefers-reduced-motion", () => {
     expect(css()).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*{[^@]*animation:\s*none/);
   });
+
+  // Markdown footnotes add an <h2 class="sr-only">Footnotes</h2> for screen readers;
+  // without this rule it shows on screen next to the post's own heading.
+  it("hides .sr-only text visually but keeps it for screen readers", () => {
+    expect(css()).toMatch(/\.sr-only\s*{[^}]*position:\s*absolute[^}]*}/);
+    expect(css()).toMatch(/\.sr-only\s*{[^}]*clip:\s*rect\(0,?\s*0,?\s*0,?\s*0\)[^}]*}/);
+  });
 });
 
 describe.each(pages)("favicon on the %s page", (_name, path) => {

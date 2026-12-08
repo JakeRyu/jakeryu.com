@@ -25,7 +25,7 @@ const { title, language, translationKey, translations } = Astro.props;
           <a class="node other" href={`/blog/${translation.id}/`} hreflang={translation.data.language} data-translation-link>
             <span class="role">«translation» · {translation.data.language}</span>
             <span class="title" lang={translation.data.language}>
-              {translation.data.title} →
+              {translation.data.title}&nbsp;→
             </span>
           </a>
         ))}
