@@ -14,7 +14,7 @@ describe.each(pages)("site shell on the %s page", (_name, path) => {
   it.each([
     ["GitHub", "https://github.com/JakeRyu"],
     ["LinkedIn", "https://www.linkedin.com/in/jakeryu/"],
-    ["Email", "mailto:jake@jakeryu.com"],
+    ["Email", "mailto:jake@ecomcraft.co.uk"],
   ])("has a footer link to %s", (_label, href) => {
     expect(page(path).querySelector(`footer a[href="${href}"]`)).not.toBeNull();
   });

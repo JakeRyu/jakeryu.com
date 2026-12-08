@@ -7,6 +7,6 @@ export const site = {
   social: {
     github: "https://github.com/JakeRyu",
     linkedin: "https://www.linkedin.com/in/jakeryu/",
-    email: "mailto:jake@jakeryu.com",
+    email: "mailto:jake@ecomcraft.co.uk",
   },
 } as const;
