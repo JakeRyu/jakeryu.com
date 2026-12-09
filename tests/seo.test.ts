@@ -98,6 +98,6 @@ describe("meta description", () => {
   });
 
   it("falls back to the site description for a post without one", () => {
-    expect(descriptions("/blog/korean-only/")).toEqual([`${site.name}: ${site.slogan}`]);
+    expect(descriptions("/blog/korean-only/")).toEqual([site.welcome]);
   });
 });

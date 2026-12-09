@@ -10,12 +10,10 @@ describe("home page", () => {
     );
   });
 
-  // The welcome line is for visitors on the page; search results keep the slogan.
-  it("keeps the slogan out of the hero but in the description", () => {
-    const home = page("/");
-    expect(home.querySelector(".hero")?.text).not.toContain("Design with Depth, Build with Intent");
-    expect(home.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(
-      "Jake Ryu: Design with Depth, Build with Intent",
+  // A shared link shows the name as its title, so the description is the welcome line, not the name again.
+  it("uses the welcome line as the description", () => {
+    expect(page("/").querySelector('meta[name="description"]')?.getAttribute("content")).toBe(
+      "Hi, I'm Jake, a hands-on software architect. Welcome, and have a look around.",
     );
   });
 });

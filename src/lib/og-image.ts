@@ -56,20 +56,24 @@ async function render(tree: Node, fonts: Parameters<typeof satori>[1]["fonts"]):
   return new Resvg(svg, { fitTo: { mode: "width", value: width } }).render().asPng();
 }
 
+// WhatsApp and others show a small preview as a square cut from the middle, so the
+// content is one 560px column centred in the image; only the accent edge lies outside.
 const frame = (...children: Node[]) =>
-  el("div", { display: "flex", flexDirection: "column", justifyContent: "space-between", width, height, boxSizing: "border-box", padding: "72px 80px", background: ground, borderLeft: `16px solid ${accent}`, fontFamily: "Geist" }, children);
+  el("div", { display: "flex", justifyContent: "center", width, height, boxSizing: "border-box", padding: "72px 0", background: ground, borderLeft: `16px solid ${accent}`, fontFamily: "Geist" }, [
+    el("div", { display: "flex", flexDirection: "column", justifyContent: "space-between", alignItems: "center", width: 560, textAlign: "center" }, children),
+  ]);
 
 // A post's image: its title in the light-theme palette, with the site name.
-// Korean posts set the title in Noto Sans KR, break between words (like the page's
-// word-break: keep-all) and balance the lines so no word is left alone on the last one.
+// Titles are centred and balanced; Korean posts set the title in Noto Sans KR and
+// break between words (like the page's word-break: keep-all).
 export function postImage(title: string, language: "en" | "ko"): Promise<Buffer> {
   const noto = language === "ko" ? notoFor(title) : [];
   const titleFamily = noto.length > 0 ? noto.map((font) => `"${font.name}"`).join(", ") : "Geist";
-  // Long titles step down in size so they stay inside the frame.
-  const fontSize = title.length > 90 ? 40 : title.length > 50 ? 52 : 72;
+  // Longer titles step down in size so they stay inside the column.
+  const fontSize = title.length > 40 ? 48 : title.length > 20 ? 56 : 72;
   const tree = frame(
-    el("div", { display: "flex", fontFamily: titleFamily, fontSize, fontWeight: 700, lineHeight: 1.25, letterSpacing: -1.5, color: ink, overflow: "hidden", ...(language === "ko" && { wordBreak: "keep-all", textWrap: "balance" }) }, title),
-    el("div", { display: "flex", fontSize: 36, fontWeight: 700, color: accent }, site.name),
+    el("div", { display: "flex", justifyContent: "center", fontFamily: titleFamily, fontSize, fontWeight: 700, lineHeight: 1.25, letterSpacing: -1.5, color: ink, overflow: "hidden", textWrap: "balance", ...(language === "ko" && { wordBreak: "keep-all" }) }, title),
+    el("div", { display: "flex", fontSize: 32, fontWeight: 700, color: accent }, site.name),
   );
   return render(tree, [...noto, ...geist]);
 }
@@ -77,10 +81,10 @@ export function postImage(title: string, language: "en" | "ko"): Promise<Buffer>
 // The one image shared by every page that is not a post.
 export function defaultImage(): Promise<Buffer> {
   const tree = frame(
-    el("div", { display: "flex", fontSize: 36, fontWeight: 700, color: accent }, "jakeryu.com"),
-    el("div", { display: "flex", flexDirection: "column" }, [
-      el("div", { display: "flex", fontSize: 128, fontWeight: 700, letterSpacing: -3, color: ink }, site.name),
-      el("div", { display: "flex", fontSize: 44, fontWeight: 400, color: muted, marginTop: 16 }, site.slogan),
+    el("div", { display: "flex", fontSize: 32, fontWeight: 700, color: accent }, "jakeryu.com"),
+    el("div", { display: "flex", flexDirection: "column", alignItems: "center" }, [
+      el("div", { display: "flex", fontSize: 112, fontWeight: 700, letterSpacing: -3, color: ink }, site.name),
+      el("div", { display: "flex", fontSize: 40, fontWeight: 400, color: muted, marginTop: 12 }, site.role),
     ]),
   );
   return render(tree, geist);
