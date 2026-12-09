@@ -13,14 +13,14 @@ interface Props {
   lang?: "en" | "ko";
   // Path of the page's own Open Graph image; pages without one share the default.
   ogImage?: string;
-  // Falls back to the site name and slogan.
+  // Falls back to the site's welcome line.
   description?: string;
 }
 
 const { title, lang = "en", ogImage, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.origin).href;
 const image = new URL(ogImage ?? "/og-default.png", site.origin).href;
-const pageDescription = description || `${site.name}: ${site.slogan}`;
+const pageDescription = description || site.welcome;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 ---
 

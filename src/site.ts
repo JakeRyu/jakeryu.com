@@ -2,8 +2,7 @@ export const site = {
   name: "Jake Ryu",
   // Who Jake is, shown on the home diagram's person node. Job titles stay in the experience timeline.
   role: "Software Architect",
-  slogan: "Design with Depth, Build with Intent",
-  // Shown under the name on the home page. Search results and share images keep the slogan.
+  // Shown under the name on the home page, and the description of every page without its own.
   welcome: "Hi, I'm Jake, a hands-on software architect. Welcome, and have a look around.",
   origin: "https://jakeryu.com",
   // Cloudflare Web Analytics beacon token. Public by design; the beacon sets no cookies.

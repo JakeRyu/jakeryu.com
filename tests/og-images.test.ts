@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, inject, it } from "vitest";
 import { site } from "../src/site";
+import { Resvg } from "@resvg/resvg-js";
 import { postImage } from "../src/lib/og-image";
 import { page } from "./support/built-site";
 
@@ -108,5 +109,46 @@ describe("Korean posts", () => {
       expect(built.equals(await postImage(title, "ko")), path).toBe(true);
       expect(built.equals(await postImage(title, "en")), path).toBe(false);
     }
+  });
+});
+
+// WhatsApp and others show a small preview as a square cut from the middle of the
+// image, so everything but the accent edge must sit inside the centred 630px square.
+describe("Open Graph image layout", () => {
+  const ground = [0xf3, 0xf5, 0xf7];
+  const edge = 16;
+  const square = { from: (1200 - 630) / 2, to: (1200 + 630) / 2 };
+
+  // resvg draws a PNG embedded in an SVG, which gives its pixels without a PNG decoder.
+  function pixels(png: Buffer) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><image href="data:image/png;base64,${png.toString("base64")}" width="1200" height="630"/></svg>`;
+    const image = new Resvg(svg).render();
+    // `pixels` copies the whole buffer on every read, so read it once.
+    const rgba = image.pixels;
+    return (x: number, y: number) => [...rgba.subarray((y * image.width + x) * 4, (y * image.width + x) * 4 + 3)];
+  }
+  const isGround = (rgb: number[]) => rgb.every((value, i) => value === ground[i]);
+
+  function check(url: string) {
+    const at = pixels(readFileSync(imageFile(url)));
+    const outside: string[] = [];
+    let inside = 0;
+    for (let y = 0; y < 630; y += 3) {
+      for (let x = edge; x < 1200; x += 3) {
+        const ground = isGround(at(x, y));
+        if (x >= square.from && x < square.to) inside += ground ? 0 : 1;
+        else if (!ground && outside.length < 3) outside.push(`${x},${y}`);
+      }
+    }
+    expect(outside, url).toEqual([]);
+    expect(inside, url).toBeGreaterThan(0);
+  }
+
+  it("keeps the default image's text inside the centred square", () => {
+    check(ogImage("/")!);
+  });
+
+  it("keeps every post image's text inside the centred square", () => {
+    for (const path of postPaths()) check(ogImage(path)!);
   });
 });
