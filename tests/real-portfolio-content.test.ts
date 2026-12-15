@@ -222,3 +222,13 @@ describe("not migrated without consent", () => {
     expect(files.filter((name) => /CV\.pdf|jake\.jpeg|jake-sketch|astronaut/.test(name))).toEqual([]);
   });
 });
+
+// Projects are shown without thumbnails, so their screenshots are not shipped:
+// an unused screenshot would still be served at its hashed URL.
+describe("real project screenshots", () => {
+  it("are not in the build", () => {
+    const screenshots = ["feature-flags", "monthly-rule", "retro-board", "moneybox-app", "adserve-studio", "pledge-service", "pension-self-service"];
+    const files = readdirSync(join(outDir, "_astro"));
+    expect(files.filter((file) => screenshots.some((name) => file.startsWith(`${name}.`)))).toEqual([]);
+  });
+});

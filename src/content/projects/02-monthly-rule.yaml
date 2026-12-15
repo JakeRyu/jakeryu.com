@@ -7,4 +7,3 @@ stack:
   - "React"
   - "TypeScript"
   - "Azure Container Apps"
-image: "./monthly-rule.png"

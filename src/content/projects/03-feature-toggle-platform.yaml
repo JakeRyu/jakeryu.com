@@ -5,4 +5,3 @@ stack:
   - ".NET Framework 4.7.2 – .NET 8"
   - "Azure App Configuration"
   - "Feature Flags"
-image: "./feature-flags.png"
