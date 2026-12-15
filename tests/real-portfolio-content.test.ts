@@ -143,20 +143,18 @@ describe("real About text", () => {
     expect(home.querySelector('a[href="/#about"]')).not.toBeNull();
   });
 
-  it("opens with the portfolio's first-person introduction", () => {
-    expect(section("about")).toContain("I’m Jake Ryu, and I’ve been building software for more than 25 years. I started in South Korea");
-  });
-
-  it("carries the facts merged in from the blog's About", () => {
-    expect(section("about")).toContain("spent six years there, then moved to the UK");
+  // The hero already greets with "Hi, I'm Jake.", so the text starts with the career, not the name.
+  it("opens with the career, not the name", () => {
+    expect(section("about")).toContain("I’ve been building software for more than 25 years. I spent the first six in South Korea, then moved to the UK");
   });
 
   it("links Howden as the current employer", () => {
     expect(home.querySelector('#about a[href="https://www.howdengroup.com"]')?.text.trim()).toBe("Howden");
   });
 
-  it("names Barnett Waddingham first, now part of Howden, a global insurance group", () => {
-    expect(section("about")).toContain("Lead Developer at Barnett Waddingham, now part of Howden, a global insurance group");
+  it("calls Jake a software developer at Howden, not a Lead Developer", () => {
+    expect(section("about")).toContain("Now I’m a software developer at Howden, working mostly in .NET and React");
+    expect(section("about")).not.toContain("Lead Developer");
   });
 
   it("mentions Barnett Waddingham only as the firm that is now part of Howden", () => {
@@ -166,13 +164,13 @@ describe("real About text", () => {
 
   it("says how long Jake has worked and for how long at Hyundai Motor UK", () => {
     expect(section("about")).toContain("more than 25 years");
-    expect(section("about")).toContain("eleven years helping build the local systems for Hyundai Motor UK");
+    expect(section("about")).toContain("eleven years helping build systems for Hyundai Motor UK");
   });
 
   it("tells the AI story: architecture rules written for assistants, test-first work, and the study plan", () => {
     const about = section("about");
-    expect(about).toContain("I write the architecture rules in the files my assistants read, such as CLAUDE.md");
-    expect(about).toContain("I develop test-first, so the assistant’s job is simple: make the failing test pass, in the right place");
+    expect(about).toContain("I write the architecture rules in the files they read, such as CLAUDE.md, and I work test-first");
+    expect(about).toContain("The assistant’s job is then simple: make the failing test pass, in the right place");
     expect(about).toContain("six-month study plan on RAG, context engineering");
   });
 });
@@ -208,11 +206,12 @@ describe("real About profile card", () => {
 
   it("shows the person's facts as a «person» card beside the text", () => {
     expect(home.querySelector("#about [data-profile]")?.text).toContain("«person»");
-    expect(entries()).toMatchObject({ from: "South Korea", based_in: "UK", building_since: "2000", current: "Lead Developer" });
+    expect(entries()).toMatchObject({ from: "South Korea", based_in: "UK", building_since: "2000", current: "Software Developer" });
   });
 
-  it("names the employer the same way as the experience section", () => {
-    expect(entries().employer).toBe("Barnett Waddingham, now part of Howden");
+  // The experience timeline keeps the full history; the card names only the employer today.
+  it("names Howden alone as the employer", () => {
+    expect(entries().employer).toBe("Howden");
   });
 });
 

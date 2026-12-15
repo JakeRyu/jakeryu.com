@@ -14,20 +14,18 @@ profile:
   - key: building_since
     value: "2000"
   - key: current
-    value: Lead Developer
+    value: Software Developer
   - key: employer
-    value: Barnett Waddingham, now part of Howden
+    value: Howden
   - key: works_with
     value: .NET · React · Azure
   - key: focus
     value: Solution architecture · AI-augmented engineering
 ---
-I'm Jake Ryu, and I've been building software for more than 25 years. I started in South Korea, spent six years there, then moved to the UK, where I spent eleven years helping build the local systems for [*Hyundai Motor UK*](https://www.hyundai.com/uk/en.html). Today I'm a Lead Developer at Barnett Waddingham, now part of [*Howden*](https://www.howdengroup.com), a global insurance group, mostly in **.NET** and **React**.
+I've been building software for more than 25 years. I spent the first six in South Korea, then moved to the UK, where I spent eleven years helping build systems for [*Hyundai Motor UK*](https://www.hyundai.com/uk/en.html). Now I'm a software developer at [*Howden*](https://www.howdengroup.com), working mostly in **.NET** and **React**.
 
-Architecture isn't decoration. It keeps a system from tangling, keeps maintenance cheap and keeps tests honest. My experience runs deepest in designing backends with *Clean Architecture* and *Domain-Driven Design (DDD)*, and I'd like to leave behind patterns and standards other teams can build on, not just shipped features.
+Architecture is what I care about most. A good one keeps a system from getting tangled, keeps maintenance cheap and keeps the tests honest. I enjoy designing backends with *Clean Architecture* and *Domain-Driven Design (DDD)*, and I hope to leave teams with patterns they can build on, not just features they have shipped.
 
-AI assistants now write code at alarming speed, which is exactly why someone must check that it fits the design. I write the architecture rules in the files my assistants read, such as CLAUDE.md, and review what comes back against them. The rules are explicit, so I rarely have to untangle anything. Speed and a sound design, from the same keyboard.
+These days I build with AI assistants. They write code very fast, so someone has to check that it fits the design. I write the architecture rules in the files they read, such as CLAUDE.md, and I work test-first. The assistant's job is then simple: make the failing test pass, in the right place. The tests say what the code must do, the architecture says where it lives, and I rarely have to untangle anything.
 
-I work this way every day. I know the architecture and the stack, and I develop test-first, so the assistant's job is simple: make the failing test pass, in the right place. The tests say what the code must do. The architecture says where it lives.
-
-Next is a six-month study plan on RAG, context engineering and more, with goals waiting at the end. The aim is to keep leading important work, with architecture and AI pulling in the same direction.
+Next, I'm starting a six-month study plan on RAG, context engineering and more. I want to keep working on things that matter, with architecture and AI pulling in the same direction.
