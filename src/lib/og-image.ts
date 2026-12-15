@@ -3,6 +3,8 @@ import { createRequire } from "node:module";
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
 import { site } from "../site";
+// Jake's photo as a data URL, kept at 400px: twice the size it is drawn at.
+import photo from "../assets/jake.jpeg?inline";
 
 const require = createRequire(import.meta.url);
 
@@ -78,13 +80,16 @@ export function postImage(title: string, language: "en" | "ko"): Promise<Buffer>
   return render(tree, [...noto, ...geist]);
 }
 
-// The one image shared by every page that is not a post.
+
+// The one image shared by every page that is not a post: Jake's photo in a circle
+// above the name and role, together in the vertical middle. The domain is left out,
+// because link previews print it under the image.
 export function defaultImage(): Promise<Buffer> {
   const tree = frame(
-    el("div", { display: "flex", fontSize: 32, fontWeight: 700, color: accent }, "jakeryu.com"),
-    el("div", { display: "flex", flexDirection: "column", alignItems: "center" }, [
-      el("div", { display: "flex", fontSize: 112, fontWeight: 700, letterSpacing: -3, color: ink }, site.name),
-      el("div", { display: "flex", fontSize: 40, fontWeight: 400, color: muted, marginTop: 12 }, site.role),
+    el("div", { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", flexGrow: 1 }, [
+      { type: "img", props: { src: photo, width: 200, height: 200, style: { borderRadius: 100 } } },
+      el("div", { display: "flex", fontSize: 96, fontWeight: 700, letterSpacing: -3, color: ink, marginTop: 28 }, site.name),
+      el("div", { display: "flex", fontSize: 40, fontWeight: 400, color: muted, marginTop: 8 }, site.role),
     ]),
   );
   return render(tree, geist);

@@ -151,4 +151,37 @@ describe("Open Graph image layout", () => {
   it("keeps every post image's text inside the centred square", () => {
     for (const path of postPaths()) check(ogImage(path)!);
   });
+
+  // Text in the site palette makes well under a hundred colours, even antialiased;
+  // a photograph makes thousands.
+  it("shows Jake's photo in the default image, and in no post image", () => {
+    const colours = (url: string) => {
+      const at = pixels(readFileSync(imageFile(url)));
+      const seen = new Set<string>();
+      for (let y = 0; y < 630; y += 2) for (let x = edge; x < 1200; x += 2) seen.add(at(x, y).join());
+      return seen.size;
+    };
+    expect(colours(ogImage("/")!)).toBeGreaterThan(2000);
+    for (const path of postPaths()) expect(colours(ogImage(path)!), path).toBeLessThan(500);
+  });
+
+  // The photo, name and role sit together in the vertical middle, not pushed to
+  // the top and bottom edges with an empty band between them.
+  it("groups the default image's content in the vertical middle", () => {
+    const at = pixels(readFileSync(imageFile(ogImage("/")!)));
+    const rows: number[] = [];
+    for (let y = 0; y < 630; y++) {
+      for (let x = edge; x < 1200; x += 2) {
+        if (!isGround(at(x, y))) {
+          rows.push(y);
+          break;
+        }
+      }
+    }
+    const top = rows[0];
+    const bottom = 629 - rows[rows.length - 1];
+    expect(top).toBeGreaterThan(100);
+    expect(bottom).toBeGreaterThan(100);
+    expect(Math.abs(top - bottom)).toBeLessThan(12);
+  });
 });
