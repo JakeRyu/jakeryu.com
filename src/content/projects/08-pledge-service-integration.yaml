@@ -4,4 +4,3 @@ role: "Backend lead"
 stack:
   - "Azure Functions"
   - "ASP.NET Core"
-image: "./pledge-service.png"

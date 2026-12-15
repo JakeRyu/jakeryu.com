@@ -6,4 +6,3 @@ stack:
   - "React"
   - "AWS"
   - "PostgreSQL"
-image: "./adserve-studio.png"
