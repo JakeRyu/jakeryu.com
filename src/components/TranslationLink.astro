@@ -96,7 +96,8 @@ const { title, language, translationKey, translations } = Astro.props;
     align-self: flex-start;
     margin-left: 129px;
     padding: 12px 0 12px 9px;
-    border-left: var(--border-width) dashed var(--accent);
+    /* 2px, not --border-width: Safari on a 3x screen draws a 1.5px vertical dashed border as a single dot. */
+    border-left: 2px dashed var(--accent);
     font-family: var(--font-mono);
     font-size: 11px;
     color: var(--muted);
