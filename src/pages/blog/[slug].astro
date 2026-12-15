@@ -20,6 +20,9 @@ const { Content, headings } = await render(post);
 const { title, description, date, language, tags, translationKey } = post.data;
 const translations = await translationsOf(post);
 const related = await relatedTo(post);
+// Every page in a translation group declares the whole group, itself included,
+// so all its pages carry the same hreflang map. An untranslated post declares none.
+const alternates = translations.length > 0 ? [post, ...translations].sort((a, b) => a.data.language.localeCompare(b.data.language)) : [];
 ---
 
 <script>
@@ -43,8 +46,8 @@ const related = await relatedTo(post);
 
 <Base title={title} description={description} lang={language} ogImage={`/og/${post.id}.png`}>
   {
-    translations.map((translation) => (
-      <link slot="head" rel="alternate" hreflang={translation.data.language} href={`${site.origin}/blog/${translation.id}/`} />
+    alternates.map((alternate) => (
+      <link slot="head" rel="alternate" hreflang={alternate.data.language} href={`${site.origin}/blog/${alternate.id}/`} />
     ))
   }
   <div class="wrap">
