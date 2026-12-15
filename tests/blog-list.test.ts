@@ -44,3 +44,17 @@ describe("blog list", () => {
     expect(labels).toEqual(["All", "English", "한국어"]);
   });
 });
+
+// On phones the rest of a row wraps under the request line, but the GET badge and
+// its path stay together on it, as in the home Writing list.
+describe("request line", () => {
+  it.each(["/", "/blog/", "/blog/tags/", "/blog/tags/rest-api/"])("keeps the GET badge and the path together on %s", (path) => {
+    const rows = page(path).querySelectorAll("li a").filter((a) => a.querySelector(".badge"));
+    expect(rows.length, path).toBeGreaterThan(0);
+    for (const row of rows) {
+      const request = row.querySelector(".request");
+      expect(request?.querySelector(".badge")?.text.trim(), path).toBe("GET");
+      expect(request?.querySelector(".path")?.text, path).toMatch(/^\/blog\//);
+    }
+  });
+});

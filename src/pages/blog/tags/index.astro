@@ -12,8 +12,10 @@ const tags = await tagEntries();
       {tags.map(({ slug, label, entries }) => (
         <li>
           <a href={`/blog/tags/${slug}/`}>
-            <span class="badge">GET</span>
-            <span class="path">/blog/tags/{slug}</span>
+            <span class="request">
+              <span class="badge">GET</span>
+              <span class="path">/blog/tags/{slug}</span>
+            </span>
             <span class="title">#{label}</span>
             <span class="meta">{entries.length} {entries.length === 1 ? "post" : "posts"}</span>
           </a>
@@ -68,6 +70,12 @@ const tags = await tagEntries();
   a:hover .title {
     color: var(--accent-text);
   }
+  .request {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex: 0 0 auto;
+  }
   .badge {
     flex: 0 0 auto;
     padding: 3px 10px;
@@ -79,7 +87,7 @@ const tags = await tagEntries();
     font-weight: 500;
   }
   .path {
-    flex: 0 0 280px;
+    width: 280px;
     font-family: var(--font-mono);
     font-size: 14px;
   }
@@ -98,8 +106,12 @@ const tags = await tagEntries();
     .wrap {
       padding: 24px 16px 64px;
     }
+    .request {
+      gap: 8px;
+    }
     .path {
-      flex-basis: 100%;
+      width: auto;
+      font-size: 12px;
     }
   }
 </style>
