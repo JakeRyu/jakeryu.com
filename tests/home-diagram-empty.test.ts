@@ -12,7 +12,7 @@ describe("home page diagram and latest posts with no content", () => {
     try {
       expect(build.ok, build.output).toBe(true);
       const home = parse(readFileSync(join(build.outDir, "index.html"), "utf8"));
-      expect(home.querySelector("h1")?.text.trim()).toBe("Jake Ryu");
+      expect(home.querySelector("h1")?.text.trim()).toBe("Hi, I'm Jake.");
       expect(home.querySelector("[data-diagram] .person")).not.toBeNull();
       expect(home.querySelectorAll("[data-diagram] [data-node]")).toHaveLength(0);
       expect(home.querySelector("#writing")).toBeNull();
