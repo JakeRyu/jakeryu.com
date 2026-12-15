@@ -38,18 +38,13 @@ describe("migrated posts", () => {
     expect(languageLink(`${key}-ko`)?.getAttribute("href")).toBe(`/blog/${key}/`);
   });
 
-  it.each(pairs)("declares the Korean alternate on %s", (key) => {
-    const [link, ...rest] = alternates(key);
-    expect(rest).toHaveLength(0);
-    expect(link.getAttribute("hreflang")).toBe("ko");
-    expect(link.getAttribute("href")).toBe(`https://jakeryu.com/blog/${key}-ko/`);
-  });
-
-  it.each(pairs)("declares the English alternate on %s-ko", (key) => {
-    const [link, ...rest] = alternates(`${key}-ko`);
-    expect(rest).toHaveLength(0);
-    expect(link.getAttribute("hreflang")).toBe("en");
-    expect(link.getAttribute("href")).toBe(`https://jakeryu.com/blog/${key}/`);
+  it.each(slugs)("declares both languages, itself included, as alternates on %s", (slug) => {
+    const key = slug.replace(/-ko$/, "");
+    const map = alternates(slug).map((link) => [link.getAttribute("hreflang"), link.getAttribute("href")]);
+    expect(map).toEqual([
+      ["en", `https://jakeryu.com/blog/${key}/`],
+      ["ko", `https://jakeryu.com/blog/${key}-ko/`],
+    ]);
   });
 
   it.each(pairs)('sets <html lang="ko"> on %s-ko', (key) => {

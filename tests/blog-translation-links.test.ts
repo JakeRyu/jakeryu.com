@@ -20,18 +20,14 @@ describe("post language link", () => {
     expect(languageLink("http-verbs")?.text.trim()).toMatch(/\S\u00a0→$/);
   });
 
-  it("declares the Korean translation as an alternate on the English post, on the canonical origin", () => {
-    const [link, ...rest] = alternates("http-verbs");
-    expect(rest).toHaveLength(0);
-    expect(link.getAttribute("hreflang")).toBe("ko");
-    expect(link.getAttribute("href")).toBe("https://jakeryu.com/blog/http-verbs-ko/");
-  });
-
-  it("declares the English translation as an alternate on the Korean post, on the canonical origin", () => {
-    const [link, ...rest] = alternates("http-verbs-ko");
-    expect(rest).toHaveLength(0);
-    expect(link.getAttribute("hreflang")).toBe("en");
-    expect(link.getAttribute("href")).toBe("https://jakeryu.com/blog/http-verbs/");
+  // Google's localized-page guidance: every page in the group lists the whole
+  // group, itself included, so both pages carry the same map.
+  it.each(["http-verbs", "http-verbs-ko"])("declares both languages, itself included, as alternates on %s, on the canonical origin", (slug) => {
+    const map = alternates(slug).map((link) => [link.getAttribute("hreflang"), link.getAttribute("href")]);
+    expect(map).toEqual([
+      ["en", "https://jakeryu.com/blog/http-verbs/"],
+      ["ko", "https://jakeryu.com/blog/http-verbs-ko/"],
+    ]);
   });
 
   it("gives untranslated posts no language link", () => {
