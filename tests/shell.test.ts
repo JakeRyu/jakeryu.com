@@ -1,4 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, inject, it } from "vitest";
 import { fileExists, filesWithExtension, page } from "./support/built-site";
 
 const pages = [
@@ -124,5 +126,23 @@ describe.each(pages)("favicon on the %s page", (_name, path) => {
     const href = page(path).querySelector('head link[rel="icon"]')?.getAttribute("href");
     expect(href).toBeTruthy();
     expect(fileExists(href!)).toBe(true);
+  });
+
+  // Safari does not draw SVG favicons in its tabs: it falls back to favicon.ico,
+  // and shows a generic icon when there is none.
+  it("declares a favicon.ico with 16, 32 and 48px images, for browsers without SVG favicons", () => {
+    const link = page(path).querySelector('head link[rel="icon"][href="/favicon.ico"]');
+    expect(link?.getAttribute("sizes")).toBe("32x32");
+    const ico = readFileSync(join(inject("outDir"), "favicon.ico"));
+    expect([...ico.subarray(0, 4)]).toEqual([0, 0, 1, 0]);
+    const sizes = Array.from({ length: ico.readUInt16LE(4) }, (_, i) => ico[6 + i * 16] || 256);
+    expect(sizes.sort((a, b) => a - b)).toEqual([16, 32, 48]);
+  });
+
+  it("declares a 180px Apple touch icon", () => {
+    expect(page(path).querySelector('head link[rel="apple-touch-icon"]')?.getAttribute("href")).toBe("/apple-touch-icon.png");
+    const png = readFileSync(join(inject("outDir"), "apple-touch-icon.png"));
+    expect([...png.subarray(1, 4)]).toEqual([0x50, 0x4e, 0x47]);
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180]);
   });
 });
