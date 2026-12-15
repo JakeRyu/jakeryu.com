@@ -251,7 +251,8 @@ const label = `System context: ${site.name} ${nodes.map((node) => `${node.verb} 
     .node {
       margin-left: 48px; /* past the person pill's 40px corner, so the line leaves its flat bottom */
       padding: 14px 0 0 28px;
-      border-left: var(--border-width) dashed var(--accent);
+      /* 2px, not --border-width: Safari on a 3x screen draws a 1.5px vertical dashed border as a single dot. */
+      border-left: 2px dashed var(--accent);
     }
     .node a {
       position: relative;
