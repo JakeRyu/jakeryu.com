@@ -151,4 +151,24 @@ describe("Open Graph image layout", () => {
   it("keeps every post image's text inside the centred square", () => {
     for (const path of postPaths()) check(ogImage(path)!);
   });
+
+  // The domain, name and role sit together in the vertical middle, not pushed to
+  // the top and bottom edges with an empty band between them.
+  it("groups the default image's text in the vertical middle", () => {
+    const at = pixels(readFileSync(imageFile(ogImage("/")!)));
+    const rows: number[] = [];
+    for (let y = 0; y < 630; y++) {
+      for (let x = edge; x < 1200; x += 2) {
+        if (!isGround(at(x, y))) {
+          rows.push(y);
+          break;
+        }
+      }
+    }
+    const top = rows[0];
+    const bottom = 629 - rows[rows.length - 1];
+    expect(top).toBeGreaterThan(140);
+    expect(bottom).toBeGreaterThan(140);
+    expect(Math.abs(top - bottom)).toBeLessThan(12);
+  });
 });

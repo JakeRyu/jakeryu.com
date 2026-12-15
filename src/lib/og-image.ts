@@ -78,11 +78,12 @@ export function postImage(title: string, language: "en" | "ko"): Promise<Buffer>
   return render(tree, [...noto, ...geist]);
 }
 
-// The one image shared by every page that is not a post.
+// The one image shared by every page that is not a post. Its three short lines
+// sit together in the vertical middle, so the card has no empty band between them.
 export function defaultImage(): Promise<Buffer> {
   const tree = frame(
-    el("div", { display: "flex", fontSize: 32, fontWeight: 700, color: accent }, "jakeryu.com"),
-    el("div", { display: "flex", flexDirection: "column", alignItems: "center" }, [
+    el("div", { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", flexGrow: 1 }, [
+      el("div", { display: "flex", fontSize: 32, fontWeight: 700, color: accent, marginBottom: 28 }, "jakeryu.com"),
       el("div", { display: "flex", fontSize: 112, fontWeight: 700, letterSpacing: -3, color: ink }, site.name),
       el("div", { display: "flex", fontSize: 40, fontWeight: 400, color: muted, marginTop: 12 }, site.role),
     ]),
